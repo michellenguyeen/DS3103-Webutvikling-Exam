@@ -2,6 +2,12 @@
 
 A basketball management application built as a web development exam project in autumn 2025.
 
+## Authors
+
+This project was developed together by:
+- Michelle (https://github.com/michellenguyeen)
+- Braden (https://github.com/eBradenMcK)
+
 ## Features
 
 - Browse and search for players.
