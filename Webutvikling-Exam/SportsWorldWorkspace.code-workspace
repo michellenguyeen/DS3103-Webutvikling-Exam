@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "path": "SportsWorldAPI"
+    },
+    {
+      "path": "SportsWorld"
+    }
+  ],
+  "settings": {
+    "liveServer.settings.multiRootWorkspaceName": "SportsWorldAPI"
+  }
+}

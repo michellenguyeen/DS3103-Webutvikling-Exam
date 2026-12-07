@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./images/basketballicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SportsWorld API Documentation</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1 class="header-title">SportsWorld API</h1>
+    </header>
+
+    <main class="main-content">
+      <h1>DOCUMENTATION</h1>
+
+      <section>
+        <h2>Introduction</h2>
+        <p>
+          This is a documentation for the <strong>SportsWorld API</strong>. This
+          guide covers available resources and shows you how to make requests to
+          manage athletes, finances, and image uploads.
+        </p>
+
+        <h3>REST</h3>
+        <p>BASE URL: https://localhost:5031/api</p>
+
+        <p>There are currently three available resources:</p>
+        <ul>
+          <li><a href="#athlete">Athlete</a>: CRUD operations for athletes</li>
+          <li>
+            <a href="#finance">Finance</a>: Manage financial data (wallet,
+            purchases and spending)
+          </li>
+          <li><a href="#image">ImageUpload</a>: Upload athlete images</li>
+        </ul>
+      </section>
+
+      <section id="athlete">
+        <h2>ATHLETE</h2>
+        <p>
+          The Athlete resource allows you to perform full CRUD operations
+          (Create, Read, Update, Delete) on athletes.
+        </p>
+
+        <h3>Athlete table</h3>
+        <p>Id (int) = The id of the athlete.</p>
+        <p>Name (string) = The name of the athlete.</p>
+        <p>Gender (string) = The gender of the athlete.</p>
+        <p>Price (int) = The price of the athlete in NOK.</p>
+        <p>Image (string) = The image filename of the athlete.</p>
+        <p>
+          PurchaseStatus (boolean) = Whether the athlete has been purchased or
+          not.
+        </p>
+
+        <h3>Get all athletes</h3>
+        <p>
+          You can access the list of all athletes by using the "/athlete"
+          endpoint. <br />
+          Example: GET https://localhost:5031/api/athlete
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+        [
+          {
+            "id": 1,
+            "name": "Kobe Bryant",
+            "gender": "Male",
+            "price": 705000,
+            "image": "kobebryant.jpg",
+            "purchaseStatus": false
+          },
+          {
+            "id": 2,
+            "name": "LeBron James",
+            "gender": "Male",
+            "price": 720000,
+            "image": "lebronjames.jpg",
+            "purchaseStatus": true
+          },
+          {
+            "id": 3,
+            "name": "Michael Jordan",
+            "gender": "Male",
+            "price": 685000,
+            "image": "michaeljordan.jpg",
+            "purchaseStatus": true
+          },
+          {
+            "id": 4,
+            "name": "Kareem Abdul-Jabbar",
+            "gender": "Male",
+            "price": 595000,
+            "image": "kareemabduljabbar.jpg",
+            "purchaseStatus": true
+          },
+          {
+            "id": 5,
+            "name": "Diana Taurasi",
+            "gender": "Female",
+            "price": 659000,
+            "image": "dianataurasi.png",
+            "purchaseStatus": true
+          },
+          {
+            "id": 6,
+            "name": "Sheryl Swoopes",
+            "gender": "Female",
+            "price": 590000,
+            "image": "sherylswooopes.jpg",
+            "purchaseStatus": true
+          },
+          {
+            "id": 7,
+            "name": "Cynthia Cooper",
+            "gender": "Female",
+            "price": 590000,
+            "image": "cynthiacoooper.jpg",
+            "purchaseStatus": false
+          },
+          {
+            "id": 8,
+            "name": "Magic Johnson",
+            "gender": "Male",
+            "price": 670000,
+            "image": "magicjohnson.jpg",
+            "purchaseStatus": false
+          },
+          {
+            "id": 9,
+            "name": "Lisa Leslie",
+            "gender": "Female",
+            "price": 530000,
+            "image": "lisaleslie.jpg",
+            "purchaseStatus": true
+          }
+        ]
+      </code></pre>
+        </div>
+
+        <h3>Get athlete by id</h3>
+        <p>
+          You can get a single athlete by adding the id as a parameter:
+          "/athlete/{id}" <br />
+          Example: GET https://localhost:5031/api/athlete/2
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+          {
+            "id": 2,
+            "name": "LeBron James",
+            "gender": "Male",
+            "price": 720000,
+            "image": "lebronjames.jpg",
+            "purchaseStatus": false
+          }
+        </code></pre>
+        </div>
+
+        <h3>If the athlete's id does not exist</h3>
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+            404 Not Found
+          </code></pre>
+        </div>
+
+        <h3>Get athlete by name</h3>
+        <p>
+          You can get a list of athlete's by adding strings as a parameter:
+          "/athlete/GetByName/{name}" <br />
+          Example: GET https://localhost:5031/api/athlete/GetByName/Kobe <br />
+          Example: GET https://localhost:5031/api/athlete/GetByName/c
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+        [
+          {
+            "id": 1,
+            "name": "Kobe Bryant",
+            "gender": "Male",
+            "price": 705000,
+            "image": "kobebryant.jpg",
+            "purchaseStatus": false
+          }
+        ]
+        </code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+        [
+          {
+            "id": 3,
+            "name": "Michael Jordan",
+            "gender": "Male",
+            "price": 685000,
+            "image": "michaeljordan.jpg",
+            "purchaseStatus": true
+          },
+          {
+            "id": 7,
+            "name": "Cynthia Cooper",
+            "gender": "Female",
+            "price": 590000,
+            "image": "cynthiacoooper.jpg",
+            "purchaseStatus": false
+          },
+          {
+            "id": 8,
+            "name": "Magic Johnson",
+            "gender": "Male",
+            "price": 670000,
+            "image": "magicjohnson.jpg",
+            "purchaseStatus": false
+          }
+        ]
+        </code></pre>
+        </div>
+
+        <h3>If the athlete's name does not match</h3>
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+            404 Not Found
+          </code></pre>
+        </div>
+
+        <h3>Create athlete</h3>
+        <p>
+          You can create a new athlete by adding athlete object as a parameters.
+          <br />
+          Example: POST https://localhost:5031/api/athlete
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Request:</div>
+          <pre><code>
+            {
+              "name": "Michael Jordan",
+              "gender": "Male",
+              "price": 850000,
+              "image": "michaeljordan.jpg",
+              "purchaseStatus": false
+            }
+          </code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+            201 Created
+          </code></pre>
+        </div>
+
+        <h3>Update athlete</h3>
+        <p>
+          You can update an existing athlete by sending a PUT request with the
+          complete athlete object as a parameter including the id. <br />
+          Example: PUT https://localhost:5031/api/athlete/{id}
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Request:</div>
+          <pre><code>
+            {
+              "id": 2,
+              "name": "LeBron James",
+              "gender": "Male",
+              "price": 720000,
+              "image": "lebronjames.jpg",
+              "purchaseStatus": false
+            }
+          </code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+            204 No Content
+          </code></pre>
+        </div>
+
+        <h3>Delete athlete by id</h3>
+        <p>
+          You can delete an athlete by adding the id as a parameter <br />
+          Example: DELETE https://localhost:5031/api/athlete/2
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+            204 No Content
+          </code></pre>
+        </div>
+        <h3>If the athlete's id does not exist</h3>
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+            404 Not Found
+          </code></pre>
+        </div>
+      </section>
+
+      <section id="finance">
+        <h2>FINANCE</h2>
+        <p>
+          The Finance resource manages the financial data including wallet
+          balance, number of purchases and total money spent. This API typically
+          has only one finance record (id: 1) representing the main wallet.
+        </p>
+
+        <h3>Finance table</h3>
+        <p>Id (int) = The id of the finance record.</p>
+        <p>MoneyLeft (int) = The amount of money left to spend on athlete's.</p>
+        <p>
+          NumberOfPurchases (int) = The number of athlete's that has been
+          purchased.
+        </p>
+        <p>
+          MoneySpent (int) = The amount of money that has been spent on
+          athlete's
+        </p>
+
+        <h3>Get the finance record</h3>
+        <p>
+          You can access the finance record by using the "/finance/1" endpoint.
+          <br />
+          Example: GET https://localhost:5031/api/finance/1
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+        [
+          {
+            "id": 1,
+            "moneyLeft": 2000000,
+            "numberOfPurchases": 0,
+            "moneySpent": 0
+          }
+        ]
+        </code></pre>
+        </div>
+
+        <h3>Update finance</h3>
+        <p>
+          You can update the finance record by sending a PUT request with the
+          complete finance object as a parameter including the id. <br />
+          Example: PUT https://localhost:5031/api/finance/1
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Request:</div>
+          <pre><code>
+            {
+              "id": 1,
+              "moneyLeft": 1500000,
+              "numberOfPurchases": 1,
+              "moneySpent": 500000
+            }
+          </code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+            204 No Content
+          </code></pre>
+        </div>
+      </section>
+
+      <section id="image">
+        <h2>IMAGE UPLOAD</h2>
+        <p>
+          The ImageUpload resource allows you to upload athlete images to the
+          server.
+        </p>
+
+        <h3>Upload image</h3>
+        <p>
+          You can upload an image by sending a POST request with the image file
+          as multipart/form-data. <br />
+          Example: POST https://localhost:5031/api/imageupload <br /><br />
+          The API saves the uploaded file directly to the server at:
+          wwwroot/images/{filename}
+        </p>
+
+        <div class="code-example">
+          <div class="code-header">Response:</div>
+          <pre><code>
+            201 Created
+          </code></pre>
+        </div>
+
+        <p>
+          <strong>NOTE:</strong> The uploaded image filename must match the
+          image string in the athlete table.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div id="footer-text">WEBUTVIKLING EXAM 2025</div>
+    </footer>
+  </body>
+</html>
